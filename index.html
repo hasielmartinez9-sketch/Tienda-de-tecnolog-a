@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechStore - Distribuidora Josue</title>
+  <link rel="stylesheet" href="./Style.css" />
+</head>
+<body>
+  <!-- Sonido de notificación -->
+  <audio id="addToCartSound" src="https://www.soundjay.com/button/sounds/button-09.mp3" preload="auto"></audio>
+
+  <!-- Encabezado -->
+  <header>
+    <h1 data-lang="title">Distribuidora Josue</h1>
+    <button id="toggleLang">🇬 ES / EN 🇺🇸</button>
+    <div id="cart">
+      <span data-lang="cart">🛒 Carrito (0)</span>
+    </div>
+  </header>
+
+  <!-- Navegación -->
+  <nav>
+    <button data-section="home" class="nav-btn active" data-lang="home">Inicio</button>
+    <button data-section="offers" class="nav-btn" data-lang="offers">Ofertas</button>
+    <button data-section="support" class="nav-btn" data-lang="support">Soporte</button>
+  </nav>
+
+  <!-- Secciones -->
+  <main>
+    <!-- Inicio -->
+    <section id="home" class="section active">
+      <h2 data-lang="welcome">¡Bienvenido a Distribuidora Josue!</h2>
+      <p data-lang="intro">Encuentra los mejores productos tecnológicos al mejor precio.</p>
+      <div class="products-grid" id="home-products"></div>
+    </section>
+
+    <!-- Ofertas -->
+    <section id="offers" class="section">
+      <h2 data-lang="offers-title">🔥 Ofertas Especiales</h2>
+      <div class="products-grid" id="offers-products"></div>
+    </section>
+
+    <!-- Soporte -->
+    <section id="support" class="section">
+      <h2 data-lang="support-title">¿Necesitas ayuda?</h2>
+      <p data-lang="contact-info">Contáctanos por los siguientes medios:</p>
+      <ul>
+        <li><strong data-lang="phone">Teléfono:</strong> <span id="support-phone">+505 6933 9951</span></li>
+        <li><strong data-lang="email">Correo:</strong> <span id="support-email">soporte@distribuidorajosue.com</span></li>
+        <li><strong data-lang="social">Redes sociales:</strong> 
+          <span id="support-social">
+            <a href="https://facebook.com" target="_blank">Facebook</a> |
+            <a href="https://twitter.com" target="_blank">Twitter</a> |
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+          </span>
+        </li>
+      </ul>
+
+      <h3 data-lang="contact-form">Formulario de contacto</h3>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Nombre" required />
+        <input type="email" id="emailInput" placeholder="Correo electrónico" required />
+        <textarea id="message" placeholder="Mensaje" required></textarea>
+        <button type="submit" data-lang="send">Enviar</button>
+        <p id="formMessage"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal del carrito -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content cart-modal">
+      <span class="close">&times;</span>
+      <h3 data-lang="cart-title">🛒 Carrito de Compras</h3>
+      
+      <div id="cartEmpty" class="cart-empty" style="display: none;">
+        <p data-lang="cart-empty">Tu carrito está vacío</p>
+        <button class="continue-shopping" data-section="home" data-lang="continue-shopping">
+          Continuar comprando
+        </button>
+      </div>
+      
+      <div id="cartContent">
+        <ul id="cartItems"></ul>
+        
+        <div class="cart-summary">
+          <div class="cart-row">
+            <span data-lang="subtotal">Subtotal:</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="cart-row">
+            <span data-lang="tax">Impuestos (15%):</span>
+            <span id="cartTax">$0.00</span>
+          </div>
+          <div class="cart-row total">
+            <span data-lang="total">Total:</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+        </div>
+        
+        <button id="checkoutBtn" data-lang="checkout">Proceder al pago</button>
+        <button id="continueShoppingBtn" class="secondary-btn" data-section="home" data-lang="continue-shopping">
+          Seguir comprando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Checkout/Validación -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content checkout-modal">
+      <span class="close-checkout">&times;</span>
+      <h3 data-lang="checkout-title">Finalizar Compra</h3>
+      
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label data-lang="label-name">Nombre completo *</label>
+          <input type="text" id="checkoutName" required 
+                 pattern="[A-Za-zÁáÉéÍíÓóÚúÑñ\s]{3,50}" 
+                 placeholder="Ingrese su nombre completo">
+          <span class="error-message" id="errorName"></span>
+        </div>
+        
+        <div class="form-group">
+          <label data-lang="label-email">Correo electrónico *</label>
+          <input type="email" id="checkoutEmail" required 
+                 pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                 placeholder="ejemplo@correo.com">
+          <span class="error-message" id="errorEmail"></span>
+        </div>
+        
+        <div class="form-group">
+          <label data-lang="label-phone">Teléfono *</label>
+          <input type="tel" id="checkoutPhone" required 
+                 pattern="[0-9]{8}"
+                 placeholder="88888888">
+          <span class="error-message" id="errorPhone"></span>
+        </div>
+        
+        <div class="form-group">
+          <label data-lang="label-address">Dirección de entrega *</label>
+          <textarea id="checkoutAddress" required rows="3"
+                    placeholder="Ingrese su dirección completa"></textarea>
+          <span class="error-message" id="errorAddress"></span>
+        </div>
+        
+        <div class="form-group">
+          <label data-lang="label-payment">Método de pago *</label>
+          <select id="checkoutPayment" required>
+            <option value="" data-lang="select-payment">Seleccione...</option>
+            <option value="cash" data-lang="payment-cash">Efectivo</option>
+            <option value="card" data-lang="payment-card">Tarjeta</option>
+            <option value="transfer" data-lang="payment-transfer">Transferencia</option>
+          </select>
+          <span class="error-message" id="errorPayment"></span>
+        </div>
+        
+        <div class="cart-summary checkout-summary">
+          <div class="cart-row total">
+            <span data-lang="total">Total a pagar:</span>
+            <span id="checkoutTotal">$0.00</span>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="checkoutTerms" required>
+            <span data-lang="accept-terms">Acepto los términos y condiciones *</span>
+          </label>
+          <span class="error-message" id="errorTerms"></span>
+        </div>
+        
+        <button type="submit" class="btn-confirm" data-lang="confirm-purchase">
+          Confirmar Compra
+        </button>
+        <button type="button" class="btn-cancel close-checkout" data-lang="cancel">
+          Cancelar
+        </button>
+      </form>
+      
+      <div id="checkoutSuccess" style="display: none; text-align: center;">
+        <div class="success-icon">✓</div>
+        <h4 data-lang="purchase-success">¡Compra realizada con éxito!</h4>
+        <p data-lang="purchase-success-msg">Gracias por tu compra. Te hemos enviado un correo con los detalles.</p>
+        <p><strong data-lang="order-number">Número de orden:</strong> <span id="orderNumber"></span></p>
+        <button class="btn-close close-checkout" data-lang="close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Pie de página -->
+  <footer>
+    <p>&copy; 2026 <span data-lang="rights">Todos los derechos reservados</span></p>
+  </footer>
+
+  <!-- Video de fondo -->
+  <video autoplay muted loop id="promoVideo">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-female-working-on-a-laptop-in-a-modern-office-4553-large.mp4" type="video/mp4">
+  </video>
+
+  <script src="./Java.js"></script>
+</body>
+</html>
